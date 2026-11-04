@@ -2,11 +2,14 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class TeamPagesTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_every_team_member_has_a_detail_page(): void
     {
         foreach (config('team') as $slug => $member) {

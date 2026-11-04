@@ -63,7 +63,7 @@ class SeoTest extends TestCase
     {
         $robots = file_get_contents(public_path('robots.txt'));
 
-        foreach (['/dashboard', '/posts', '/news', '/login', '/user/'] as $path) {
+        foreach (['/dashboard', '/posts', '/news', '/statistics', '/login', '/user/'] as $path) {
             $this->assertStringContainsString("Disallow: $path", $robots);
         }
         $this->assertStringContainsString('Sitemap: https://fcg-villach.at/sitemap.xml', $robots);

@@ -7,14 +7,13 @@ use App\Models\Post;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class AdminAccessTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * @dataProvider protectedPages
-     */
+    #[DataProvider('protectedPages')]
     public function test_guests_are_sent_to_the_login(string $path): void
     {
         $this->get($path)->assertRedirect('/login');

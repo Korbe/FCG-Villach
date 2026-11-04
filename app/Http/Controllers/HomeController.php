@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\News;
 use App\Models\Post;
+use App\Models\SermonPlay;
+use App\Services\Tracker;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -110,18 +112,20 @@ class HomeController extends Controller
         ]);
     }
 
-    public function postAudioViewed(Post $post)
+    public function postAudioViewed(Request $request, Post $post, Tracker $tracker)
     {
         $post->viewed = $post->viewed + 1;
         $post->save();
+        $tracker->recordSermonPlay($request, $post, SermonPlay::VIEWED);
 
         return redirect()->back();
     }
 
-    public function postAudioCompleted(Post $post)
+    public function postAudioCompleted(Request $request, Post $post, Tracker $tracker)
     {
         $post->completed = $post->completed + 1;
         $post->save();
+        $tracker->recordSermonPlay($request, $post, SermonPlay::COMPLETED);
 
         return redirect()->back();
     }

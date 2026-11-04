@@ -191,12 +191,22 @@
 
                 <div id="predigten" class="p-2 scroll-mt-24">
                     <h2 class="text-lg font-semibold text-brand-primary mb-4">
-                        9. Predigten und Audio-Wiedergabe
+                        9. Eigene Besucherstatistik und Audio-Wiedergabe
                     </h2>
 
                     <p class="leading-relaxed">
-                        Beim Anhören einer Predigt wird lediglich gezählt, wie oft sie gestartet und bis zum Ende
-                        angehört wurde. Diese Zählung ist anonym und enthält keine Angaben zu Ihrer Person.
+                        Um zu verstehen, welche Inhalte genutzt werden, zählen wir die Aufrufe unserer Seiten selbst,
+                        ohne Cookies und ohne Dienste Dritter. Dabei speichern wir pro Aufruf: das Datum, die
+                        aufgerufene Seite (ohne Parameter), den Gerätetyp (Smartphone, Tablet oder Desktop), den
+                        Browser, das Betriebssystem, gegebenenfalls die Website, von der Sie zu uns gekommen sind,
+                        sowie eine zufällige Kennung, die aus technischen Verbindungsdaten gebildet und jeden Tag neu
+                        erzeugt wird. Ihre IP-Adresse und Ihre Browserkennung werden nicht gespeichert, und Sie
+                        können damit nicht über mehrere Tage hinweg wiedererkannt werden. Aufrufe durch Suchmaschinen-
+                        und andere Bots sowie durch unser eigenes Team werden nicht gezählt.<br><br>
+                        Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer bedarfsgerechten
+                        Gestaltung der Website). Die Daten werden nach spätestens 400 Tagen gelöscht.<br><br>
+                        Beim Anhören einer Predigt wird zusätzlich gezählt, wie oft sie gestartet und bis zum Ende
+                        angehört wurde. Auch diese Zählung enthält keine Angaben zu Ihrer Person.
                     </p>
                 </div>
 
@@ -332,7 +342,7 @@ const sections = [
     { id: "analytics", title: "Google Analytics" },
     { id: "maps", title: "Google Maps" },
     { id: "dienste", title: "Weitere eingebundene Dienste" },
-    { id: "predigten", title: "Predigten und Audio" },
+    { id: "predigten", title: "Eigene Besucherstatistik" },
     { id: "kontakt", title: "Kontaktaufnahme" },
     { id: "social", title: "Externe Links und Social Media" },
     { id: "login", title: "Interner Bereich" },

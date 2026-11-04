@@ -8,6 +8,7 @@ use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\StatisticsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -46,6 +47,7 @@ Route::name('dashboard.')->middleware(['auth:sanctum', 'verified'])->group(funct
 
 
     Route::get("dashboard", [DashboardController::class, 'index'])->name('home');
+    Route::get("statistics", [StatisticsController::class, 'index'])->name('statistics');
 
 
     Route::resource("posts", PostController::class)->except("show");

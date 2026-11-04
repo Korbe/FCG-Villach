@@ -5,14 +5,13 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class PublicPagesTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * @dataProvider pages
-     */
+    #[DataProvider('pages')]
     public function test_public_page_renders_its_inertia_component(string $routeName, string $component): void
     {
         $this->get(route($routeName))

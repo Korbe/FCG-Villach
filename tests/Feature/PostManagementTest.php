@@ -9,6 +9,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class PostManagementTest extends TestCase
 {
@@ -63,9 +64,7 @@ class PostManagementTest extends TestCase
         $this->assertDatabaseHas('posts', ['title' => 'Entwurf', 'published_at' => null]);
     }
 
-    /**
-     * @dataProvider invalidInput
-     */
+    #[DataProvider('invalidInput')]
     public function test_invalid_sermon_data_is_rejected(array $input, string $field): void
     {
         $valid = ['title' => 'Titel', 'author' => 'Autor'];

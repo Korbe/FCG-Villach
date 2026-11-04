@@ -9,6 +9,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class NewsManagementTest extends TestCase
 {
@@ -59,9 +60,7 @@ class NewsManagementTest extends TestCase
         $this->assertCount(1, $news->getMedia('support_image'));
     }
 
-    /**
-     * @dataProvider invalidInput
-     */
+    #[DataProvider('invalidInput')]
     public function test_invalid_news_is_rejected(array $override, string $field): void
     {
         $this->post(route('dashboard.news.store'), $this->validInput($override))
