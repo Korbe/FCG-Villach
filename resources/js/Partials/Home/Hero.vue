@@ -8,7 +8,7 @@
 
         <Navbar blueMobileButton hasBackground/>
 
-        <div class="relative flex justify-center items-center flex-grow">
+        <div class="relative flex justify-center items-center grow">
             <header>
                 <div class="px-4 sm:px-6 lg:px-8">
                     <h2 class="text-center text-2xl font-bold text-white">Assemblies of God</h2>
@@ -24,12 +24,12 @@
                     <div class="mt-10 max-w-sm mx-auto sm:max-w-none sm:flex sm:justify-center">
                         <div class="space-y-4 sm:space-y-0 sm:mx-auto sm:inline-grid sm:grid-cols-2 sm:gap-5">
                             <Link :href="route('public.blog')"
-                                  class="flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-brand-primary hover:bg-brand-primary-400 sm:px-8">
+                                  class="flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-brand-primary hover:bg-brand-primary-400 sm:px-8">
                                 <PlayIcon class="h-7 mr-3"/>
                                 Predigten anhören
                             </Link>
                             <a :href="route('public.contact')"
-                               class="flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-brand-secondary hover:bg-brand-secondary-400 sm:px-8">
+                               class="flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-brand-secondary hover:bg-brand-secondary-400 sm:px-8">
                                 <UserGroupIcon class="h-7 mr-3"/>
                                 Besuchen Sie uns </a>
                         </div>

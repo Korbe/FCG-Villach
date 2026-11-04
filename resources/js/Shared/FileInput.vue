@@ -1,5 +1,5 @@
 <template>
-    <div class="border border-gray-300 dark:border-gray-600 dark:bg-gray-700 rounded-md shadow-sm p-2">
+    <div class="border border-gray-300 dark:border-gray-600 dark:bg-gray-700 rounded-md shadow-xs p-2">
         <input ref="fileRef" :accept="accept" class="hidden" type="file" @change="change">
 
         <div v-if="!modelValue">

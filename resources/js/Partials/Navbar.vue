@@ -25,7 +25,7 @@
                         <div class="lg:hidden">
                             <PopoverButton
                                 :class="[hasBackground ? 'text-white focus:ring-white' : 'text-gray-500',
-                                    'bg-opacity-0 rounded-md p-2 inline-flex items-center justify-center hover:text-white hover:bg-opacity-100 focus:outline-none']"
+                                    'rounded-md p-2 inline-flex items-center justify-center hover:text-white focus:outline-hidden']"
                                 class="">
                                 <span class="sr-only">Open main menu</span>
                                 <Bars3Icon :class="[blueMobileButton ? 'text-brand-primary' : '', 'h-6 w-6']"
@@ -45,7 +45,7 @@
                         <DarkModeToggle :button-class="hasBackground ? 'text-white hover:text-brand-primary-300 hover:bg-white/10' : 'text-gray-500 hover:text-brand-primary hover:bg-gray-100 dark:text-gray-300 dark:hover:text-brand-primary-300 dark:hover:bg-gray-700'" />
 
                         <Link :href="route('dashboard.home')"
-                            class="flex items-center justify-center px-6 py-1 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-brand-primary hover:bg-brand-primary-400">
+                            class="flex items-center justify-center px-6 py-1 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-brand-primary hover:bg-brand-primary-400">
                             <UserCircleIcon class="h-5 w-5 mr-2" /> Intern
                         </Link>
                     </div>
@@ -60,7 +60,7 @@
             enter-to-class="opacity-100 scale-100" leave-active-class="duration-100 ease-in"
             leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
             <PopoverPanel focus class="absolute top-0 inset-x-0 transition transform origin-top lg:hidden">
-                <div class="shadow-lg bg-white dark:bg-gray-800 ring-1 ring-black dark:ring-white/10 ring-opacity-5 overflow-hidden">
+                <div class="shadow-lg bg-white dark:bg-gray-800 ring-1 ring-black/5 dark:ring-white/10 overflow-hidden">
                     <div class="pt-6">
                         <div class="flex items-center flex-1 mb-5">
                             <div
@@ -74,7 +74,7 @@
                                     <DarkModeToggle />
 
                                     <PopoverButton
-                                        class="bg-white dark:bg-gray-800 rounded-md p-2 inline-flex items-center justify-center text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-brand-primary">
+                                        class="bg-white dark:bg-gray-800 rounded-md p-2 inline-flex items-center justify-center text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-hidden focus:ring-2 focus:ring-inset focus:ring-brand-primary">
                                         <span class="sr-only">Close menu</span>
                                         <XMarkIcon class="h-6 w-6" aria-hidden="true" />
                                     </PopoverButton>
@@ -87,7 +87,7 @@
                                 <Link href="/" :class="{ 'bg-gray-100 dark:bg-gray-700': currentRoute === homeRoute }"
                                     class="-m-1 p-3 flex items-center rounded-md hover:bg-gray-50 dark:hover:bg-gray-700">
                                 <div
-                                    class="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-md bg-brand-primary text-white sm:h-12 sm:w-12">
+                                    class="shrink-0 flex items-center justify-center h-10 w-10 rounded-md bg-brand-primary text-white sm:h-12 sm:w-12">
                                     <HomeIcon class="h-6 w-6" aria-hidden="true" />
                                 </div>
                                 <span class="ml-3 text-base font-medium text-gray-500 dark:text-gray-300"
@@ -100,7 +100,7 @@
                                     :class="{ 'bg-gray-100 dark:bg-gray-700': currentRoute === item.href }"
                                     class="-m-1 p-3 flex items-center rounded-md hover:bg-gray-50 dark:hover:bg-gray-700">
                                 <div
-                                    class="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-md bg-brand-primary text-white sm:h-12 sm:w-12">
+                                    class="shrink-0 flex items-center justify-center h-10 w-10 rounded-md bg-brand-primary text-white sm:h-12 sm:w-12">
                                     <component :is="item.icon" class="h-6 w-6" aria-hidden="true" />
                                 </div>
                                 <span class="ml-3 text-base font-medium text-gray-500 dark:text-gray-300"
@@ -112,7 +112,7 @@
                                 <Link :href="route('login')"
                                     class="-m-1 p-3 flex items-center rounded-md hover:bg-gray-50 dark:hover:bg-gray-700">
                                 <div
-                                    class="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-md bg-brand-primary text-white sm:h-12 sm:w-12">
+                                    class="shrink-0 flex items-center justify-center h-10 w-10 rounded-md bg-brand-primary text-white sm:h-12 sm:w-12">
                                     <UserCircleIcon class="h-7" />
                                 </div>
                                 <span class="ml-3 text-base font-medium text-gray-500 dark:text-gray-300">
@@ -123,7 +123,7 @@
                                 <button v-if="$page.props.auth.user" @click="logout" type="button"
                                     class="-m-1 p-3 flex items-center rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 w-full text-left">
                                 <div
-                                    class="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-md bg-brand-secondary text-white sm:h-12 sm:w-12">
+                                    class="shrink-0 flex items-center justify-center h-10 w-10 rounded-md bg-brand-secondary text-white sm:h-12 sm:w-12">
                                     <ArrowLeftStartOnRectangleIcon class="h-6 w-6" aria-hidden="true" />
                                 </div>
                                 <span class="ml-3 text-base font-medium text-gray-500 dark:text-gray-300">
@@ -190,7 +190,7 @@
                         <DarkModeToggle />
 
                         <Link :href="route('dashboard.home')"
-                            class="flex items-center justify-center px-4 py-1 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-brand-primary hover:bg-brand-primary-400">
+                            class="flex items-center justify-center px-4 py-1 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-brand-primary hover:bg-brand-primary-400">
                         <UserCircleIcon class="h-5 w-5 mr-2" /> Intern
                         </Link>
                     </div>
@@ -199,14 +199,14 @@
 
             </div>
 
-            <DisclosurePanel class="px-2 pt-2 shadow-lg rounded">
+            <DisclosurePanel class="px-2 pt-2 shadow-lg rounded-sm">
 
                 <div class="bg-white dark:bg-gray-800 px-2 py-3">
                     <nav class="grid gap-y-5">
                         <Link href="/" :class="{ 'bg-gray-100 dark:bg-gray-700': currentRoute === homeRoute }"
                             class="-m-1 p-3 flex items-center rounded-md hover:bg-gray-50 dark:hover:bg-gray-700">
                         <div
-                            class="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-md bg-brand-primary text-white sm:h-12 sm:w-12">
+                            class="shrink-0 flex items-center justify-center h-10 w-10 rounded-md bg-brand-primary text-white sm:h-12 sm:w-12">
                             <HomeIcon class="h-6 w-6" aria-hidden="true" />
                         </div>
                         <span class="ml-3 text-base font-medium text-gray-500 dark:text-gray-300"
@@ -219,7 +219,7 @@
                             :class="{ 'bg-gray-100 dark:bg-gray-700': currentRoute === item.href }"
                             class="-m-1 p-3 flex items-center rounded-md hover:bg-gray-50 dark:hover:bg-gray-700">
                         <div
-                            class="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-md bg-brand-primary text-white sm:h-12 sm:w-12">
+                            class="shrink-0 flex items-center justify-center h-10 w-10 rounded-md bg-brand-primary text-white sm:h-12 sm:w-12">
                             <component :is="item.icon" class="h-6 w-6" aria-hidden="true" />
                         </div>
                         <span class="ml-3 text-base font-medium text-gray-500 dark:text-gray-300"

@@ -3,7 +3,7 @@
         description="Gottesdienst, Gemeindegebet, Heferl Café, Bibelstunde und Hauskreis: Alle Veranstaltungen der FCG Villach mit Terminen und Ansprechpartnern.">
         <Navbar />
 
-        <div class="bg-gradient-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
+        <div class="bg-linear-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
             <div class="text-center mt-16 sm:mt-12 md:mt-16 lg:mt-20 xl:mt-28 pb-20 px-5">
                 <span class="inline-flex items-center rounded-full bg-brand-primary-50 dark:bg-brand-primary-900 px-4 py-1.5 text-sm font-semibold text-brand-primary-700 dark:text-brand-primary-200">
                     Termine &amp; Angebote
@@ -22,7 +22,7 @@
                 <ul role="list"
                     class="px-4 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 text-base text-gray-500 dark:text-gray-300">
                     <li v-for="event in events" :key="event.email"
-                        class="col-span-1 flex flex-col bg-white dark:bg-gray-700 rounded-2xl shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 divide-y divide-gray-100 dark:divide-gray-600 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                        class="col-span-1 flex flex-col bg-white dark:bg-gray-700 rounded-2xl shadow-xs ring-1 ring-gray-900/5 dark:ring-white/10 divide-y divide-gray-100 dark:divide-gray-600 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                         <div class="w-full p-6">
                             <div class="flex justify-between">
                                 <h2 class="text-gray-900 dark:text-white text-xl font-semibold">{{ event.name }}</h2>

@@ -1,8 +1,8 @@
 <template>
     <Transition name="fade">
-        <div v-if="consent === null" class="fixed bottom-6 left-1/2 z-[9999] w-[95%] max-w-xl -translate-x-1/2">
+        <div v-if="consent === null" class="fixed bottom-6 left-1/2 z-9999 w-[95%] max-w-xl -translate-x-1/2">
             <div
-                class="border border-neutral-800 bg-neutral-900/95 backdrop-blur rounded-2xl shadow-2xl overflow-hidden">
+                class="border border-neutral-800 bg-neutral-900/95 backdrop-blur-sm rounded-2xl shadow-2xl overflow-hidden">
 
                 <!-- Content -->
                 <div class="p-6">
@@ -39,7 +39,7 @@
 
                         <!-- Accept -->
                         <button @click="accept"
-                            class="flex-1 transition px-4 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-brand-primary hover:bg-brand-primary-400 sm:px-8
+                            class="flex-1 transition px-4 py-3 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-brand-primary hover:bg-brand-primary-400 sm:px-8
                             
                             ">
                             Akzeptieren

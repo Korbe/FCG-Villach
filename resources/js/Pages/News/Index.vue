@@ -5,7 +5,7 @@
                 <h2 class="flex-1 font-semibold text-xl text-gray-800 dark:text-gray-100 leading-tight">
                     News
                 </h2>
-                <Link :href="route('dashboard.news.create')" class="inline-flex items-center px-4 py-2 bg-gray-800 dark:bg-gray-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 dark:hover:bg-gray-500 active:bg-gray-900 focus:outline-none focus:border-gray-900 focus:ring focus:ring-gray-300 disabled:opacity-25 transition">News hochladen</Link>
+                <Link :href="route('dashboard.news.create')" class="inline-flex items-center px-4 py-2 bg-gray-800 dark:bg-gray-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 dark:hover:bg-gray-500 active:bg-gray-900 focus:outline-hidden focus:border-gray-900 focus:ring-3 focus:ring-gray-300 disabled:opacity-25 transition">News hochladen</Link>
             </div>
         </template>
 
@@ -16,7 +16,7 @@
 
                     <div class="overflow-x-auto bg-white dark:bg-gray-800 sm:rounded-md">
                         <div class="align-middle inline-block min-w-full">
-                            <div class="shadow overflow-hidden border-b border-gray-200 dark:border-gray-700">
+                            <div class="shadow-sm overflow-hidden border-b border-gray-200 dark:border-gray-700">
 
                                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                                     <thead class="bg-white dark:bg-gray-800 py-10">
@@ -44,7 +44,7 @@
 
                                             <td class="px-6 py-4 whitespace-nowrap">
                                                 <div class="flex items-center">
-                                                    <div class="flex-shrink-0 truncate w-64">
+                                                    <div class="shrink-0 truncate w-64">
                                                         <span class="text-gray-800 dark:text-gray-200">{{ item.title }}</span>
                                                     </div>
                                                 </div>
@@ -52,18 +52,18 @@
 
                                             <td class="px-6 py-4 whitespace-nowrap">
                                                 <div class="flex items-center">
-                                                    <div class="flex-shrink-0 w-32">
-                                                        <img loading="lazy" class="rounded"
-                                                            :src="item.media[0].original_url" />
+                                                    <div class="shrink-0 w-32">
+                                                        <img loading="lazy" class="rounded-sm"
+                                                            :src="item.title_image_url" />
                                                     </div>
                                                 </div>
                                             </td>
 
                                             <td class="px-6 py-4 whitespace-nowrap">
                                                 <div class="flex items-center">
-                                                    <div class="flex-shrink-0 w-32">
-                                                        <img loading="lazy" class="rounded"
-                                                            :src="item.media[1].original_url" />
+                                                    <div class="shrink-0 w-32">
+                                                        <img loading="lazy" class="rounded-sm"
+                                                            :src="item.support_image_url" />
                                                     </div>
                                                 </div>
                                             </td>

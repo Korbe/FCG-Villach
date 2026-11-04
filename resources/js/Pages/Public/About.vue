@@ -15,7 +15,7 @@
             </p>
 
             <div class="flex justify-center mt-10">
-                <img src="/images/team.jpg" alt="Das Leiterteam der Freien Christengemeinde Villach" class="ring-1 ring-gray-900/10 dark:ring-white/10 shadow-2xl rounded-2xl object-cover h-60 sm:h-96 md:h-[36rem]" />
+                <img src="/images/team.jpg" alt="Das Leiterteam der Freien Christengemeinde Villach" class="ring-1 ring-gray-900/10 dark:ring-white/10 shadow-2xl rounded-2xl object-cover h-60 sm:h-96 md:h-144" />
             </div>
         </div>
 
@@ -89,7 +89,7 @@
                     </h2>
                     <p class="mt-8 text-xl text-gray-500 dark:text-gray-400 leading-8">Als Freie Christengemeinde – Pfingstgemeinde ist es uns ein Anliegen, den Menschen in unserem Land zu dienen, indem wir die gute Nachricht von Jesus Christus gesellschaftsrelevant verkündigen und praktizieren.</p>
                 </div>
-                <div class="mt-10 max-w-prose mx-auto rounded-2xl bg-white dark:bg-gray-800 shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 px-6 py-8 sm:px-10">
+                <div class="mt-10 max-w-prose mx-auto rounded-2xl bg-white dark:bg-gray-800 shadow-xs ring-1 ring-gray-900/5 dark:ring-white/10 px-6 py-8 sm:px-10">
                 <div class="prose prose-a:text-brand-primary prose-lg dark:prose-invert text-gray-500 mx-auto">
                     <p>Durch attraktive, lebendige Ortsgemeinden soll allen Menschen die Hoffnung des Lebens nahegebracht werden. Es ist uns wichtig, die junge Generation zu erreichen und sie für eine tragfähige Zukunft auszurüsten. Als Kirchenbewegung sehen wir auch einen Auftrag im weltweiten Sozial- und Entwicklungshilfedienst.
                     </p>

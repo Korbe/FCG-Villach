@@ -1,6 +1,6 @@
 <template>
 
-    <section v-if="items.length > 0" class="py-28 bg-gradient-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
+    <section v-if="items.length > 0" class="py-28 bg-linear-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
         <div class="relative px-4 sm:px-6 lg:px-8">
             <div class="text-lg max-w-prose mx-auto">
                 <h2 style="scroll-margin: 7rem">
@@ -24,13 +24,13 @@
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 py-5">
                         <!-- Linke Karte (Textbereich) -->
                         <div
-                            className="flex flex-col rounded-lg border dark:border-gray-700 bg-white dark:bg-gray-700 text-card-foreground shadow-sm overflow-hidden">
+                            className="flex flex-col rounded-lg border dark:border-gray-700 bg-white dark:bg-gray-700 text-card-foreground shadow-xs overflow-hidden">
                             <div className="h-96 overflow-hidden">
-                                <img :src="news.media[0].original_url" :alt="news.title" className="w-full h-full object-cover" />
+                                <img :src="news.title_image_url" :alt="news.title" className="w-full h-full object-cover" />
                             </div>
-                            <div className="p-6 flex-grow">
+                            <div className="p-6 grow">
                                 <h3
-                                    className="text-3xl leading-8 font-extrabold tracking-tight text-gray-900 dark:text-white break-words whitespace-normal">
+                                    className="text-3xl leading-8 font-extrabold tracking-tight text-gray-900 dark:text-white wrap-break-word whitespace-normal">
                                     {{ news.title }}
                                 </h3>
 
@@ -42,9 +42,9 @@
 
                         <!-- Rechte Karte (Bildbereich) -->
                         <div
-                            className="hidden lg:flex flex-col rounded-lg border dark:border-gray-700 bg-white dark:bg-gray-700 text-card-foreground shadow-sm overflow-hidden">
-                            <div className="h-full max-h-[600px] flex-grow">
-                                <img :src="news.media[1].original_url" alt="" className="w-full h-full object-cover" />
+                            className="hidden lg:flex flex-col rounded-lg border dark:border-gray-700 bg-white dark:bg-gray-700 text-card-foreground shadow-xs overflow-hidden">
+                            <div className="h-full max-h-[600px] grow">
+                                <img :src="news.support_image_url" alt="" className="w-full h-full object-cover" />
                             </div>
                         </div>
                     </div>

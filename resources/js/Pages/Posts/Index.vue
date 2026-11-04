@@ -6,7 +6,7 @@
                     Predigten
                 </h2>
                 <Link :href="route('dashboard.posts.create')"
-                    class="inline-flex items-center px-4 py-2 bg-gray-800 dark:bg-gray-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 dark:hover:bg-gray-500 active:bg-gray-900 focus:outline-none focus:border-gray-900 focus:ring focus:ring-gray-300 disabled:opacity-25 transition">
+                    class="inline-flex items-center px-4 py-2 bg-gray-800 dark:bg-gray-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 dark:hover:bg-gray-500 active:bg-gray-900 focus:outline-hidden focus:border-gray-900 focus:ring-3 focus:ring-gray-300 disabled:opacity-25 transition">
                 Neue Predigt</Link>
             </div>
         </template>
@@ -22,7 +22,7 @@
                 <div class="flex flex-col">
                     <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
                         <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
-                            <div class="shadow overflow-hidden border-b border-gray-200 dark:border-gray-700 sm:rounded-md">
+                            <div class="shadow-sm overflow-hidden border-b border-gray-200 dark:border-gray-700 sm:rounded-md">
                                 <table class="bg-white dark:bg-gray-800 min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                                     <thead class=" py-10">
                                         <tr>
@@ -48,7 +48,7 @@
                                             <td class="px-6 py-4 whitespace-nowrap">
                                                 <div class="flex items-center">
                                                     <!-- Author Image in Tabelle -->
-                                                    <div class="flex-shrink-0 h-10 w-10">
+                                                    <div class="shrink-0 h-10 w-10">
                                                         <img loading="lazy" class="h-10 w-10 rounded-full"
                                                             :src="post.photo" :alt="post.author" />
                                                     </div>
@@ -109,7 +109,7 @@
 
                     <div class="overflow-x-auto bg-white dark:bg-gray-800 sm:rounded-md"> <!--sm:-mx-6 lg:-mx-8-->
                         <div class="align-middle inline-block min-w-full"> <!--  sm:px-6 lg:px-8 -->
-                            <div class="shadow overflow-hidden border-b border-gray-200 dark:border-gray-700">
+                            <div class="shadow-sm overflow-hidden border-b border-gray-200 dark:border-gray-700">
                                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                                     <thead class="bg-white dark:bg-gray-800 py-10">
                                         <tr>
@@ -135,7 +135,7 @@
                                             :class="postIndex % 2 === 0 ? undefined : 'bg-gray-50 dark:bg-gray-700/50'">
                                             <td class="px-6 py-4 whitespace-nowrap">
                                                 <div class="flex items-center">
-                                                    <div class="flex-shrink-0 h-10 w-10">
+                                                    <div class="shrink-0 h-10 w-10">
                                                         <img loading="lazy" class="h-10 w-10 rounded-full"
                                                             :src="post.photo" :alt="post.author" />
                                                     </div>
@@ -211,7 +211,7 @@
                             </div>
                             <div>
                                 <div>
-                                    <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px"
+                                    <nav class="relative z-0 inline-flex rounded-md shadow-xs -space-x-px"
                                         aria-label="Pagination">
 
                                         <Link preserve-scroll v-if="posts.prev_page_url" :disabled="posts.prev_page_url"

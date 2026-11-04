@@ -38,7 +38,7 @@ const submit = () => {
             </Link>
 
             <!-- Reset-Formular zentriert -->
-            <div class="p-5 flex-grow flex justify-center items-center">
+            <div class="p-5 grow flex justify-center items-center">
                 <div class="w-full max-w-md">
                     <!-- Logo -->
                     <div class="flex justify-center mb-10">

@@ -1,5 +1,5 @@
 <template>
-    <section class="py-24 sm:py-28 bg-gradient-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
+    <section class="py-24 sm:py-28 bg-linear-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
         <div class="px-4 sm:px-6 lg:px-8">
             <div class="text-lg max-w-prose mx-auto text-center">
                 <span class="inline-flex items-center rounded-full bg-brand-primary-50 dark:bg-brand-primary-900 px-4 py-1.5 text-sm font-semibold text-brand-primary-700 dark:text-brand-primary-200">
@@ -16,13 +16,13 @@
             <Carousel class="mt-14 max-w-7xl mx-auto" :items-to-show="1" :gap="40" :wrap-around="true"
                 :breakpoints="{ 768: { itemsToShow: 2, gap: 32 }, 1024: { itemsToShow: 3, gap: 40 } }">
                 <Slide v-for="(slide, index) in gallery" :key="slide.caption">
-                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden"
+                    <div class="w-full aspect-4/3 rounded-2xl overflow-hidden"
                         :class="slide.image ? 'cursor-pointer group' : ''"
                         @click="slide.image && openLightbox(index)">
                         <img v-if="slide.image" loading="lazy" :src="slide.image" :alt="slide.caption"
                             class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
                         <div v-else
-                            class="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-brand-primary-100 to-brand-secondary-100 dark:from-gray-700 dark:to-gray-600">
+                            class="w-full h-full flex flex-col items-center justify-center gap-3 bg-linear-to-br from-brand-primary-100 to-brand-secondary-100 dark:from-gray-700 dark:to-gray-600">
                             <PhotoIcon class="h-10 w-10 text-brand-primary-600 dark:text-gray-400" />
                             <p class="text-sm font-medium text-brand-primary-800 dark:text-gray-300 px-5 text-center">{{ slide.caption }}</p>
                         </div>
@@ -39,7 +39,7 @@
         <!-- Lightbox -->
         <Teleport to="body">
             <div v-if="lightboxIndex !== null"
-                class="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4 sm:p-8"
+                class="fixed inset-0 z-100 bg-black/90 flex items-center justify-center p-4 sm:p-8"
                 @click="closeLightbox" @touchstart="onTouchStart" @touchend="onTouchEnd">
 
                 <button @click.stop="closeLightbox" type="button"

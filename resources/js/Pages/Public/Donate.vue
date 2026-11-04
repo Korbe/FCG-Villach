@@ -8,7 +8,7 @@
 
             <Navbar />
 
-            <div class="flex flex-grow bg-gradient-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800 justify-center items-center">
+            <div class="flex grow bg-linear-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800 justify-center items-center">
 
                 <div>
                     <div class="text-center mt-16 sm:mt-12 md:mt-16 lg:mt-20 xl:mt-28 px-5">
@@ -32,7 +32,7 @@
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300"
                                 for="card_holder">Kontoinhaber</label>
-                            <div class="mt-1 relative rounded-md shadow-sm">
+                            <div class="mt-1 relative rounded-md shadow-xs">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <CreditCardIcon aria-hidden="true" class="h-5 w-5 text-brand-primary" />
                                 </div>
@@ -41,7 +41,7 @@
                                     class="cursor-pointer focus:ring-brand-primary focus:border-brand-primary block w-full pl-10 pr-10 text-medium border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white rounded-md transition-shadow"
                                     readonly type="text" @click="copyHolder($event, card_holder)" />
                                 <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                                    <span v-if="copyHolderText" class="inline-block bg-gray-900 text-white text-sm rounded px-2 mr-2">{{
+                                    <span v-if="copyHolderText" class="inline-block bg-gray-900 text-white text-sm rounded-sm px-2 mr-2">{{
                                         copyHolderText
                                     }}</span>
                                     <DocumentDuplicateIcon aria-hidden="true" class="h-5 w-5 text-gray-400" />
@@ -51,7 +51,7 @@
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300" for="card_iban">IBAN</label>
-                            <div class="mt-1 relative rounded-md shadow-sm">
+                            <div class="mt-1 relative rounded-md shadow-xs">
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <CreditCardIcon aria-hidden="true" class="h-5 w-5 text-brand-secondary" />
                                 </div>
@@ -60,7 +60,7 @@
                                     class="cursor-pointer focus:ring-brand-secondary focus:border-brand-secondary block w-full pl-10 pr-10 text-medium border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white rounded-md transition-shadow"
                                     readonly type="text" @click="copyIban($event, card_iban)" />
                                 <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                                    <span v-if="copyIbanText" class="inline-block bg-gray-900 text-white text-sm rounded px-2 mr-2">{{
+                                    <span v-if="copyIbanText" class="inline-block bg-gray-900 text-white text-sm rounded-sm px-2 mr-2">{{
                                         copyIbanText
                                     }}</span>
                                     <DocumentDuplicateIcon aria-hidden="true" class="h-5 w-5 text-gray-400" />
@@ -90,7 +90,7 @@
                             </div>
                             <div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:mt-0 lg:grid-cols-2">
                                 <div v-for="org in organizations" :key="org.name"
-                                    class="col-span-1 flex justify-center items-center py-8 px-8 rounded-2xl bg-white dark:bg-gray-700 shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                                    class="col-span-1 flex justify-center items-center py-8 px-8 rounded-2xl bg-white dark:bg-gray-700 shadow-xs ring-1 ring-gray-900/5 dark:ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                                     <a :href="org.link" target="_blank" rel="noopener noreferrer" :title="org.name">
                                         <img loading="lazy" :alt="org.name" :src="org.logo" class="max-h-12" />
                                     </a>

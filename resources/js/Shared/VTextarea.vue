@@ -4,7 +4,7 @@
         <textarea
             :id="id"
             :value="modelValue"
-            class="max-w-lg block w-full shadow-sm focus:ring-brand-primary focus:border-brand-primary sm:max-w-xs sm:text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md"
+            class="max-w-lg block w-full shadow-xs focus:ring-brand-primary focus:border-brand-primary sm:max-w-xs sm:text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md"
             @input="$emit('update:modelValue', $event.target.value)"
             rows="5"
         ></textarea>

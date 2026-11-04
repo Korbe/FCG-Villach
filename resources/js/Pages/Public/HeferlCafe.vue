@@ -12,10 +12,10 @@
 
             <Navbar hasBackground />
 
-            <div class="relative flex justify-center items-center flex-grow px-4">
+            <div class="relative flex justify-center items-center grow px-4">
                 <div class="max-w-3xl text-center">
                     <span
-                        class="inline-flex items-center rounded-full bg-white/10 backdrop-blur px-4 py-1.5 text-sm font-semibold text-white ring-1 ring-white/20">
+                        class="inline-flex items-center rounded-full bg-white/10 backdrop-blur-sm px-4 py-1.5 text-sm font-semibold text-white ring-1 ring-white/20">
                         Jeden 1. Freitag im Monat · 14 – 18 Uhr
                     </span>
                     <h1 class="mt-5 text-5xl font-extrabold tracking-tight text-white sm:text-6xl md:text-7xl">
@@ -31,11 +31,11 @@
 
                     <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
                         <a v-smooth-scroll href="#buffet"
-                            class="flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-brand-primary hover:bg-brand-primary-400">
+                            class="flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-brand-primary hover:bg-brand-primary-400">
                             <CakeIcon class="h-6 w-6 mr-2" /> Zum Buffet
                         </a>
                         <a v-smooth-scroll href="#standort"
-                            class="flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-brand-secondary hover:bg-brand-secondary-400">
+                            class="flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-brand-secondary hover:bg-brand-secondary-400">
                             <MapPinIcon class="h-6 w-6 mr-2" /> Wo wir sind
                         </a>
                     </div>
@@ -71,7 +71,7 @@
 
                 <div class="my-10 gap-6 max-w-xl mx-auto">
                     <div 
-                        class="aspect-[4/3] rounded-2xl overflow-hidden shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 cursor-pointer group">
+                        class="aspect-4/3 rounded-2xl overflow-hidden shadow-xs ring-1 ring-gray-900/5 dark:ring-white/10 cursor-pointer group">
                         <img loading="lazy" src="/images/heferl/leitung.jpeg" alt="Heferl Leitung Korbitsch Erika und Andrea Kirisits"
                             class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
                     </div>
@@ -93,7 +93,7 @@
 
                 <div class="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                     <div v-for="item in buffet" :key="item.title"
-                        class="rounded-2xl bg-white dark:bg-gray-800 shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                        class="rounded-2xl bg-white dark:bg-gray-800 shadow-xs ring-1 ring-gray-900/5 dark:ring-white/10 p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                         <span
                             class="inline-flex items-center justify-center h-14 w-14 rounded-xl bg-brand-secondary text-white text-2xl shadow-lg shadow-brand-secondary-500/30">
                             <component :is="item.icon" v-if="item.icon" class="h-7 w-7" />
@@ -124,7 +124,7 @@
 
                 <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
                     <div v-for="(photo, index) in teamPhotos" :key="photo.caption"
-                        class="aspect-[4/3] rounded-2xl overflow-hidden shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 cursor-pointer group"
+                        class="aspect-4/3 rounded-2xl overflow-hidden shadow-xs ring-1 ring-gray-900/5 dark:ring-white/10 cursor-pointer group"
                         @click="openLightbox(teamPhotos, index)">
                         <img loading="lazy" :src="photo.image" :alt="photo.caption"
                             class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
@@ -134,9 +134,9 @@
                 <ul role="list"
                     class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 max-w-4xl mx-auto lg:max-w-none">
                     <li v-for="person in team" :key="person.name"
-                        class="rounded-2xl text-center bg-white dark:bg-gray-700 shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-                        <div class="aspect-w-1 aspect-h-1">
-                            <img loading="lazy" class="object-cover" :src="person.imageUrl" :alt="person.name" />
+                        class="rounded-2xl text-center bg-white dark:bg-gray-700 shadow-xs ring-1 ring-gray-900/5 dark:ring-white/10 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                        <div class="aspect-square">
+                            <img loading="lazy" class="size-full object-cover" :src="person.imageUrl" :alt="person.name" />
                         </div>
                         <div class="p-5">
                             <h3 class="text-gray-900 dark:text-white font-medium">{{ person.name }}</h3>
@@ -163,13 +163,13 @@
                 <Carousel class="mt-14" :items-to-show="1" :gap="40" :wrap-around="true"
                     :breakpoints="{ 768: { itemsToShow: 2, gap: 32 }, 1024: { itemsToShow: 3, gap: 40 } }">
                     <Slide v-for="(slide, index) in gallery" :key="slide.caption">
-                        <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden"
+                        <div class="w-full aspect-4/3 rounded-2xl overflow-hidden"
                             :class="slide.image ? 'cursor-pointer group' : ''"
                             @click="slide.image && openLightbox(gallery, index)">
                             <img v-if="slide.image" loading="lazy" :src="slide.image" :alt="slide.caption"
                                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
                             <div v-else
-                                class="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-brand-secondary-100 to-brand-primary-100 dark:from-gray-800 dark:to-gray-700">
+                                class="w-full h-full flex flex-col items-center justify-center gap-3 bg-linear-to-br from-brand-secondary-100 to-brand-primary-100 dark:from-gray-800 dark:to-gray-700">
                                 <PhotoIcon class="h-10 w-10 text-brand-secondary-600 dark:text-gray-500 px-5" />
                                 <p class="text-sm font-medium text-brand-secondary-800 dark:text-gray-400">{{
                                     slide.caption }}</p>
@@ -188,7 +188,7 @@
         <!-- Lightbox -->
         <Teleport to="body">
             <div v-if="lightboxIndex !== null"
-                class="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4 sm:p-8"
+                class="fixed inset-0 z-100 bg-black/90 flex items-center justify-center p-4 sm:p-8"
                 @click="closeLightbox" @touchstart="onTouchStart" @touchend="onTouchEnd">
 
                 <button @click.stop="closeLightbox" type="button"
@@ -229,7 +229,7 @@
                 </p>
 
                 <div class="mt-10 w-full shadow-xl rounded-2xl overflow-hidden text-left">
-                    <div class="relative w-full aspect-[4/3] sm:aspect-[16/9]">
+                    <div class="relative w-full aspect-4/3 sm:aspect-16/9">
                         <iframe v-if="consent === 'accepted'" allowfullscreen height="100%" loading="lazy"
                             src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2740.0343905297646!2d13.8433933!3d46.6260827!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x477081c082b8e4f7%3A0xce20ee88b28b7a1!2sFreie%20Christengemeinde%20%2F%20Pfingstgemeinde!5e0!3m2!1sde!2sat!4v1658674190571!5m2!1sde!2sat"
                             style="border: 0" width="100%" class="absolute inset-0"></iframe>
@@ -244,7 +244,7 @@
                                 Datenschutzerklärung</Link>.
                             </p>
                             <button @click="accept" type="button"
-                                class="inline-flex items-center px-5 py-2.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-brand-primary hover:bg-brand-primary-400">
+                                class="inline-flex items-center px-5 py-2.5 border border-transparent text-sm font-medium rounded-md shadow-xs text-white bg-brand-primary hover:bg-brand-primary-400">
                                 Zustimmen &amp; Karte laden
                             </button>
                         </div>

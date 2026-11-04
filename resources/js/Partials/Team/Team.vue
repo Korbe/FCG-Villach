@@ -1,14 +1,14 @@
 <template>
-    <div class="bg-gradient-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
+    <div class="bg-linear-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
         <div class="mx-auto py-12 px-10 max-w-lg sm:max-w-3xl lg:max-w-5xl lg:px-8 lg:py-24">
             <ul role="list"
                 class="space-y-12 sm:space-y-0 sm:space-x-0 sm:grid sm:grid-cols-2 sm:gap-6  lg:grid-cols-3 lg:gap-12">
                 <li v-for="person in team" :key="person.name"
-                    class="group rounded-2xl text-left bg-white dark:bg-gray-700 shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                    class="group rounded-2xl text-left bg-white dark:bg-gray-700 shadow-xs ring-1 ring-gray-900/5 dark:ring-white/10 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                     <Link :href="route('public.about.team', slugify(person.name))">
                     <div>
-                        <div class="aspect-w-1 aspect-h-1 overflow-hidden">
-                            <img loading="lazy" class="object-cover transition-transform duration-500 group-hover:scale-105" :src="person.imageUrl"
+                        <div class="aspect-square overflow-hidden">
+                            <img loading="lazy" class="size-full object-cover transition-transform duration-500 group-hover:scale-105" :src="person.imageUrl"
                                 :alt="person.name" />
                         </div>
                         <div class="p-5 flex items-center justify-between">

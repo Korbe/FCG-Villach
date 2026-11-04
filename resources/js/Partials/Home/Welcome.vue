@@ -1,5 +1,5 @@
 <template>
-    <section id="visitus" class="relative py-24 bg-gradient-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
+    <section id="visitus" class="relative py-24 bg-linear-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
         <div class="relative px-4 sm:px-6 lg:px-8">
             <div class="text-lg max-w-prose mx-auto">
                 <h2 style="scroll-margin: 7rem">
@@ -25,7 +25,7 @@
                 <div v-for="(item, index) in welcomeItems" :key="index" class="xl:w-1/4 md:w-1/2 p-3">
 
                     <div
-                        class="border bg-white dark:bg-gray-700 border-gray-200 dark:border-gray-600 rounded-lg flex items-center flex-col group shadow hover:shadow-lg">
+                        class="border bg-white dark:bg-gray-700 border-gray-200 dark:border-gray-600 rounded-lg flex items-center flex-col group shadow-sm hover:shadow-lg">
 
 
                         <div class="w-full h-56 overflow-hidden rounded-t-lg">
@@ -57,7 +57,7 @@
 
         <div class="flex justify-center">
             <Link :href="route('public.about')"
-                class="flex rounded-md shadow items-center justify-center px-10 py-3 border border-transparent text-base font-medium text-white bg-brand-primary hover:bg-brand-primary-400">
+                class="flex rounded-md shadow-sm items-center justify-center px-10 py-3 border border-transparent text-base font-medium text-white bg-brand-primary hover:bg-brand-primary-400">
             <span>Das sind wir</span>
             <ArrowRightIcon class="h-7 ml-3" />
             </Link>

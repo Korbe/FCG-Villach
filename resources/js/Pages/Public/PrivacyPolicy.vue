@@ -177,13 +177,9 @@
                     </h2>
 
                     <p class="leading-relaxed">
-                        <strong>Schriftarten (Bunny Fonts):</strong> Zur einheitlichen Darstellung laden wir die
-                        Schriftart von Bunny Fonts (BunnyWay d.o.o., Slowenien). Dabei wird Ihre IP-Adresse an den
-                        Anbieter übertragen. Die Schriften werden nicht von Google geladen. Rechtsgrundlage ist
-                        Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer ansprechenden und
-                        schnellen Darstellung der Website). Mehr dazu in der
-                        <a href="https://bunny.net/privacy/" target="_blank" rel="noopener noreferrer"
-                            :class="linkClass">Datenschutzerklärung von bunny.net</a>.<br><br>
+                        <strong>Schriftarten:</strong> Die auf dieser Website verwendete Schriftart ist auf unserem
+                        eigenen Server gespeichert. Beim Besuch der Seite wird dafür keine Verbindung zu
+                        Servern von Schriftanbietern hergestellt.<br><br>
 
                         <strong>Platzhalter-Bilder (ui-avatars.com):</strong> Wenn für eine Person (z. B. den Autor
                         einer Predigt) kein Foto hinterlegt ist, wird ein Bild mit den Initialen von ui-avatars.com

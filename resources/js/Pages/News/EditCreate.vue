@@ -32,7 +32,7 @@
                                         <div class="mt-1 sm:mt-0 sm:col-span-2">
                                             <!-- Bildvorschau -->
                                             <img v-if="title_image_preview" :src="title_image_preview"
-                                                class="mb-2 w-32 h-32 object-cover rounded border dark:border-gray-600" />
+                                                class="mb-2 w-32 h-32 object-cover rounded-sm border dark:border-gray-600" />
 
                                             <file-input id="title_image" @change="previewTitleImage" accept="image/*"
                                                 class="max-w-lg block w-full focus:ring-brand-primary focus:border-brand-primary sm:max-w-xs sm:text-sm"
@@ -50,7 +50,7 @@
                                         <div class="mt-1 sm:mt-0 sm:col-span-2">
                                             <!-- Bildvorschau -->
                                             <img v-if="support_image_preview" :src="support_image_preview"
-                                                class="mb-2 w-32 h-32 object-cover rounded border dark:border-gray-600" />
+                                                class="mb-2 w-32 h-32 object-cover rounded-sm border dark:border-gray-600" />
 
                                             <file-input id="support_image" @change="previewSupportImage"
                                                 accept="image/*"
@@ -63,7 +63,7 @@
                             </div>
                         </div>
 
-                        <div class="bg-gray-200 dark:bg-gray-700 bg-opacity-25 dark:bg-opacity-40 flex flex-row-reverse">
+                        <div class="bg-gray-200/25 dark:bg-gray-700/40 flex flex-row-reverse">
                             <div class="p-6">
                                 <jet-button>{{ form.id ? 'Aktualisieren' : 'Hochladen' }}</jet-button>
                             </div>
@@ -100,8 +100,8 @@ const form = useForm({
 });
 
 // Bild-Vorschau
-const title_image_preview = ref(props.news?.media[0]?.original_url || null);
-const support_image_preview = ref(props.news?.media[1]?.original_url || null);
+const title_image_preview = ref(props.news?.title_image_url || null);
+const support_image_preview = ref(props.news?.support_image_url || null);
 
 // Funktion, um eine Bildvorschau anzuzeigen
 const previewTitleImage = (event) => {

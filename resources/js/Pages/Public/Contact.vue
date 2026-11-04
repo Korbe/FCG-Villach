@@ -3,7 +3,7 @@
         description="Kontakt zur FCG Villach: Telefon, E-Mail und Anfahrt zur Vassacher Straße 28 in 9500 Villach. Wir freuen uns auf Sie.">
         <Navbar />
 
-        <div class="bg-gradient-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
+        <div class="bg-linear-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
             <div class="text-center mt-16 sm:mt-12 md:mt-16 lg:mt-20 xl:mt-28 pb-16 px-5">
                 <span class="inline-flex items-center rounded-full bg-brand-primary-50 dark:bg-brand-primary-900 px-4 py-1.5 text-sm font-semibold text-brand-primary-700 dark:text-brand-primary-200">
                     Wir sind für Sie da
@@ -64,7 +64,7 @@
                                         <Link :href="route('public.privacy')" class="text-brand-primary hover:underline">Datenschutzerklärung</Link>.
                                     </p>
                                     <button @click="accept" type="button"
-                                        class="inline-flex items-center px-5 py-2.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-brand-primary hover:bg-brand-primary-400">
+                                        class="inline-flex items-center px-5 py-2.5 border border-transparent text-sm font-medium rounded-md shadow-xs text-white bg-brand-primary hover:bg-brand-primary-400">
                                         Zustimmen &amp; Karte laden
                                     </button>
                                 </div>
@@ -78,7 +78,7 @@
                         </div>
 
                         <div class="bg-white dark:bg-gray-700 p-5 mb-10 rounded-2xl shadow-xl text-gray-800 dark:text-gray-200 flex items-start gap-3">
-                            <InformationCircleIcon class="h-6 w-6 text-brand-primary flex-shrink-0" />
+                            <InformationCircleIcon class="h-6 w-6 text-brand-primary shrink-0" />
                             <p>Sollte unser Parkplatz bereits voll sein, finden Sie einen Ausweichparkplatz gegenüber dem Supermarkt T&amp;G.</p>
                         </div>
 

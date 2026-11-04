@@ -10,7 +10,7 @@
 
             <Navbar blueMobileButton hasBackground />
 
-            <div class="relative flex justify-center items-center flex-grow">
+            <div class="relative flex justify-center items-center grow">
                 <header>
                     <div class="px-4 sm:px-6 lg:px-8">
                         <h1 class="text-center text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
@@ -24,13 +24,13 @@
 
                         <div class="mt-10 max-w-sm mx-auto sm:max-w-none sm:flex sm:justify-center">
                             <div class="space-y-4 sm:space-y-0 sm:mx-auto sm:inline-grid sm:grid-cols-2 sm:gap-5">
-                                <a class="flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-brand-primary hover:bg-brand-primary-400 sm:px-8"
+                                <a class="flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-brand-primary hover:bg-brand-primary-400 sm:px-8"
                                     v-smooth-scroll href="#posts">
                                     <PlayIcon class="h-7 mr-3" />
                                     Neueste Predigten anhören
                                 </a>
                                 <Link :href="route('public.blog.archive')"
-                                    class="flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-brand-secondary hover:bg-brand-secondary-400 sm:px-8">
+                                    class="flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-brand-secondary hover:bg-brand-secondary-400 sm:px-8">
                                 <ListBulletIcon class="h-7 mr-3" />
                                 Alle Predigten </Link>
                             </div>
@@ -44,7 +44,7 @@
             </div>
         </div>
 
-        <div id="posts" class="bg-gradient-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
+        <div id="posts" class="bg-linear-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
             <div class="max-w-4xl mx-auto py-24 sm:py-32 px-4">
 
                 <div class="text-center mb-12">
@@ -68,7 +68,7 @@
 
                 <div class="mt-6 flex justify-center">
                     <Link :href="route('public.blog.archive')"
-                        class="flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-brand-secondary hover:bg-brand-secondary-400 sm:px-8">
+                        class="flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-brand-secondary hover:bg-brand-secondary-400 sm:px-8">
                     <ListBulletIcon class="h-7 mr-3" /> Alle Predigten
                     </Link>
                 </div>

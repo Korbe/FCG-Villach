@@ -30,7 +30,7 @@ import {ArchiveBoxIcon, BookOpenIcon, ListBulletIcon, PlusIcon, ArrowUpOnSquareI
                         </div>
 
                         <!--Predigten-->
-                        <div class="bg-gray-200 dark:bg-gray-700 bg-opacity-25 dark:bg-opacity-40 grid grid-cols-1 md:grid-cols-2">
+                        <div class="bg-gray-200/25 dark:bg-gray-700/40 grid grid-cols-1 md:grid-cols-2">
                             <Link :href="route('dashboard.posts.create')">
                                 <div class="p-6">
                                     <div class="flex items-center">
@@ -80,7 +80,7 @@ import {ArchiveBoxIcon, BookOpenIcon, ListBulletIcon, PlusIcon, ArrowUpOnSquareI
                         </div>
 
                         <!--News-->
-                        <div class="bg-gray-200 bg-opacity-25 grid grid-cols-1 md:grid-cols-2">
+                        <div class="bg-gray-200/25 grid grid-cols-1 md:grid-cols-2">
                             <Link :href="route('dashboard.news.create')">
                                 <div class="p-6">
                                     <div class="flex items-center">

@@ -2,8 +2,8 @@
     <public-layout title="404 - Seite nicht gefunden" noindex>
         <Navbar />
 
-        <div class="min-h-full py-36 lg:py-48 flex flex-col bg-gradient-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
-            <main class="flex-grow flex flex-col justify-center max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="min-h-full py-36 lg:py-48 flex flex-col bg-linear-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
+            <main class="grow flex flex-col justify-center max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="py-16">
                     <div class="text-center">
                         <p class="text-sm font-semibold text-brand-primary-600 dark:text-brand-primary-300 uppercase tracking-wide">404 Error</p>

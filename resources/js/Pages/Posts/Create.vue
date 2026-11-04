@@ -25,7 +25,7 @@
                                         </label>
                                         <div class="mt-1 sm:mt-0 sm:col-span-2">
                                             <input v-model="form.title" type="text" name="title" id="title"
-                                                class="max-w-lg block w-full shadow-sm focus:ring-brand-primary focus:border-brand-primary sm:max-w-xs sm:text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md" />
+                                                class="max-w-lg block w-full shadow-xs focus:ring-brand-primary focus:border-brand-primary sm:max-w-xs sm:text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md" />
                                             <JetInputError :message="form.errors.title" class="mt-2" />
                                         </div>
                                     </div>
@@ -39,7 +39,7 @@
                                         </label>
                                         <div class="mt-1 sm:mt-0 sm:col-span-2">
                                             <input v-model="form.author" type="text" name="author" id="author"
-                                                class="max-w-lg block w-full shadow-sm focus:ring-brand-primary focus:border-brand-primary sm:max-w-xs sm:text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md" />
+                                                class="max-w-lg block w-full shadow-xs focus:ring-brand-primary focus:border-brand-primary sm:max-w-xs sm:text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md" />
                                             <JetInputError :message="form.errors.author" class="mt-2" />
                                         </div>
                                     </div>
@@ -69,7 +69,7 @@
                                         <div class="mt-1 sm:mt-0 sm:col-span-2">
                                             <input v-model="form.published_at" id="published_at" name="published_at"
                                                 type="datetime-local"
-                                                class="max-w-lg block w-full shadow-sm focus:ring-brand-primary focus:border-brand-primary sm:max-w-xs sm:text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md" />
+                                                class="max-w-lg block w-full shadow-xs focus:ring-brand-primary focus:border-brand-primary sm:max-w-xs sm:text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md" />
                                             <JetInputError :message="form.errors.published_at" class="mt-2" />
                                         </div>
                                     </div>
@@ -93,7 +93,7 @@
                                 </div>
                             </div>
 
-                            <div class="bg-gray-200 dark:bg-gray-700 bg-opacity-25 dark:bg-opacity-40 flex flex-row-reverse">
+                            <div class="bg-gray-200/25 dark:bg-gray-700/40 flex flex-row-reverse">
                                 <div class="p-6">
                                     <JetButton :disabled="form.processing">Erstellen</JetButton>
                                 </div>

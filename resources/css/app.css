@@ -1,12 +1,68 @@
-@import url('https://rsms.me/inter/inter.css');
-@import "scrollDownAnimation.css";
-@import 'swiper/css';
-@import 'swiper/css/navigation';
-@import 'carousel.css';
+@import '@fontsource-variable/inter' layer(base);
+@import './scrollDownAnimation.css' layer(base);
+@import 'swiper/css' layer(base);
+@import 'swiper/css/navigation' layer(base);
+@import './carousel.css' layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/laravel/jetstream/**/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans:
+    'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  --color-brand-primary-50: #c9effc;
+  --color-brand-primary-100: #b3e9fb;
+  --color-brand-primary-200: #87ddf8;
+  --color-brand-primary-300: #5cd0f6;
+  --color-brand-primary-400: #30c4f3;
+  --color-brand-primary-500: #0db3e9;
+  --color-brand-primary-600: #0b92be;
+  --color-brand-primary-700: #087092;
+  --color-brand-primary-800: #064f67;
+  --color-brand-primary-900: #032d3b;
+  --color-brand-primary-1000: #02222c;
+  --color-brand-primary: #0db3e9;
+
+  --color-brand-secondary-50: #ffe3b5;
+  --color-brand-secondary-100: #ffdfa8;
+  --color-brand-secondary-200: #fed58f;
+  --color-brand-secondary-300: #fecc76;
+  --color-brand-secondary-400: #fec25c;
+  --color-brand-secondary-500: #feb943;
+  --color-brand-secondary-600: #fea815;
+  --color-brand-secondary-700: #e49001;
+  --color-brand-secondary-800: #b67301;
+  --color-brand-secondary-900: #895701;
+  --color-brand-secondary: #feb943;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 :root {
     color-scheme: light;
@@ -14,6 +70,14 @@
 
 :root.dark {
     color-scheme: dark;
+}
+
+/* Tailwind v4 buttons use the default cursor; restore the pointer like in v3 */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 /*https://benborgers.com/posts/tailwind-h-screen*/

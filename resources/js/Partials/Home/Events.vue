@@ -1,5 +1,5 @@
 <template>
-    <section class="py-28 bg-gradient-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
+    <section class="py-28 bg-linear-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-800">
         <div class="relative px-4 sm:px-6 lg:px-8">
             <div class="text-lg max-w-prose mx-auto">
                 <h2 style="scroll-margin: 7rem">
@@ -19,7 +19,7 @@
             <div class="flex flex-wrap">
                 <div v-for="event in events" :key="event.name" class="w-full xl:w-1/3 md:w-1/2 p-3">
                     <component :is="event.link ? Link : 'div'" :href="event.link"
-                        class="border bg-white dark:bg-gray-700 border-gray-200 dark:border-gray-600 rounded-lg flex flex-col items-center group shadow hover:shadow-lg transition-shadow"
+                        class="border bg-white dark:bg-gray-700 border-gray-200 dark:border-gray-600 rounded-lg flex flex-col items-center group shadow-sm hover:shadow-lg transition-shadow"
                         :class="event.link ? 'cursor-pointer' : ''">
                         <!-- Bildbereich (1/3 der Karte) -->
                         <div class="w-full h-56 overflow-hidden rounded-t-lg">
@@ -55,7 +55,7 @@
 
         <div class="flex justify-center ">
             <Link :href="route('public.events')"
-                class="flex rounded-md shadow items-center justify-center px-10 py-3 border border-transparent text-base font-medium text-white bg-brand-secondary hover:bg-brand-secondary-400">
+                class="flex rounded-md shadow-sm items-center justify-center px-10 py-3 border border-transparent text-base font-medium text-white bg-brand-secondary hover:bg-brand-secondary-400">
             <span>Alle Events</span>
             <ArrowRightCircleIcon class="h-7 ml-3" />
             </Link>

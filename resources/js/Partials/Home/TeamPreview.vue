@@ -12,9 +12,9 @@
             <div class="mt-12 max-w-3xl mx-auto grid gap-8 sm:grid-cols-2">
                 <Link v-for="person in team" :key="person.name"
                     :href="route('public.about.team', slugify(person.name))"
-                    class="group rounded-2xl text-left bg-white dark:bg-gray-700 shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-                    <div class="aspect-w-1 aspect-h-1 overflow-hidden">
-                        <img loading="lazy" class="object-cover transition-transform duration-500 group-hover:scale-105"
+                    class="group rounded-2xl text-left bg-white dark:bg-gray-700 shadow-xs ring-1 ring-gray-900/5 dark:ring-white/10 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                    <div class="aspect-square overflow-hidden">
+                        <img loading="lazy" class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                             :src="person.imageUrl" :alt="person.name" />
                     </div>
                     <div class="p-5 flex items-center justify-between">
@@ -22,7 +22,7 @@
                             <h3 class="text-lg text-gray-900 dark:text-white">{{ person.name }}</h3>
                             <p class="text-brand-primary">{{ person.role }}</p>
                         </div>
-                        <ArrowRightIcon class="w-6 h-6 text-gray-400 flex-shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-brand-primary" />
+                        <ArrowRightIcon class="w-6 h-6 text-gray-400 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-brand-primary" />
                     </div>
                 </Link>
             </div>
