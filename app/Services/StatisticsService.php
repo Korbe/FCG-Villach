@@ -36,6 +36,31 @@ class StatisticsService
         $previousTo = $from->subDay();
         $previousFrom = $previousTo->subDays($days - 1);
 
+        return $this->forPeriod($from, $to, $previousFrom, $previousTo, $days > 30);
+    }
+
+    /**
+     * Statistics for the calendar month containing $month, compared with the month before.
+     */
+    public function forMonth(CarbonImmutable $month): array
+    {
+        $from = $month->startOfMonth();
+        $to = $month->endOfMonth()->startOfDay();
+        $previousFrom = $from->subMonthNoOverflow()->startOfMonth();
+        $previousTo = $from->subDay();
+
+        return $this->forPeriod($from, $to, $previousFrom, $previousTo, false);
+    }
+
+    public function forPeriod(
+        CarbonImmutable $from,
+        CarbonImmutable $to,
+        CarbonImmutable $previousFrom,
+        CarbonImmutable $previousTo,
+        bool $byMonth = false,
+    ): array {
+        $days = (int) $from->diffInDays($to) + 1;
+
         $daily = $this->dailyViews($from, $to);
         $totalViews = (int) $daily->sum('views');
         $totalVisitors = (int) $daily->sum('visitors');
@@ -48,9 +73,9 @@ class StatisticsService
             'range' => $days,
             'from' => $from->toDateString(),
             'to' => $to->toDateString(),
-            'bucket' => $days > 30 ? 'month' : 'day',
+            'bucket' => $byMonth ? 'month' : 'day',
             'trackingSince' => ($since = DB::table('page_views')->min('day')) ? substr((string) $since, 0, 10) : null,
-            'series' => $this->series($daily, $from, $to, $days > 30),
+            'series' => $this->series($daily, $from, $to, $byMonth),
             'totals' => [
                 'views' => $totalViews,
                 'visitors' => $totalVisitors,
