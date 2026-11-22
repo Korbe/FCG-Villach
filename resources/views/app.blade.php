@@ -59,35 +59,8 @@
         content="Gottesdienste, Gemeinschaft und Veranstaltungen der FCG Villach.">
     <meta inertia="twitter:image" property="twitter:image" content="https://fcg-villach.at/images/fcg-villach-logo-minimal.png">
 
-    <!-- Structured data -->
-    <script type="application/ld+json">
-        {!! json_encode([
-            '@context' => 'https://schema.org',
-            '@type' => 'Church',
-            '@id' => 'https://fcg-villach.at/#church',
-            'name' => 'Freie Christengemeinde Villach',
-            'alternateName' => 'FCG Villach',
-            'url' => 'https://fcg-villach.at',
-            'logo' => 'https://fcg-villach.at/images/fcg-villach-logo-minimal.png',
-            'image' => 'https://fcg-villach.at/images/fcg-villach-logo-minimal.png',
-            'description' => 'Freie Christengemeinde (Pfingstgemeinde) in Villach mit Gottesdiensten, Predigten, Veranstaltungen und Gemeinschaft.',
-            'email' => 'office@fcg-villach.at',
-            'telephone' => '+436505893093',
-            'address' => [
-                '@type' => 'PostalAddress',
-                'streetAddress' => 'Vassacher Straße 28',
-                'postalCode' => '9500',
-                'addressLocality' => 'Villach',
-                'addressRegion' => 'Kärnten',
-                'addressCountry' => 'AT',
-            ],
-            'geo' => [
-                '@type' => 'GeoCoordinates',
-                'latitude' => 46.6260827,
-                'longitude' => 13.8433933,
-            ],
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}
-    </script>
+    <!-- Structured data (JSON-LD) -->
+    {!! \App\Support\StructuredData::render($page['component'] ?? '', $page['props'] ?? [], request()->path()) !!}
 
     <!-- Microsoft -->
     <meta name="msapplication-TileColor" content="#0f172a">

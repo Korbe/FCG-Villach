@@ -4,6 +4,7 @@ use Inertia\Inertia;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LlmsController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\TeamController;
@@ -42,6 +43,8 @@ Route::name('public.')->group(function () {
     Route::get('/datenschutz', [HomeController::class, 'privacy'])->name('privacy');
 
 });
+
+Route::get('/llms.txt', LlmsController::class)->name('seo.llms');
 
 Route::name('dashboard.')->middleware(['auth:sanctum', 'verified'])->group(function () {
 

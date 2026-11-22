@@ -90,7 +90,7 @@ class SeoTest extends TestCase
         $html = $this->get('/')->getContent();
 
         $this->assertStringContainsString('<html lang="de-AT">', $html);
-        $this->assertStringContainsString('"@type":"Church"', $html);
+        $this->assertStringContainsString('"@type":["Church","Organization"]', $html);
         $this->assertStringContainsString('Vassacher Straße 28', $html);
     }
 

@@ -14,7 +14,7 @@ class NoIndexPrivateRoutes
 
         $routeName = $request->route()?->getName();
 
-        if (! $routeName || ! str_starts_with($routeName, 'public.')) {
+        if (! $routeName || ! (str_starts_with($routeName, 'public.') || str_starts_with($routeName, 'seo.'))) {
             $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
         }
 
