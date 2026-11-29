@@ -82,11 +82,11 @@ return [
         ],
         'bibelstunde' => [
             'name' => 'Bibelstunde',
-            'label' => 'Alle 14 Tage mittwochs um 16:30 Uhr',
+            'label' => 'Alle 14 Tage mittwochs um 17:30 Uhr',
             'description' => 'Gemeinsames Studium der Bibel in entspannter Runde.',
             'frequency' => 'biweekly',
             'day' => 'Wednesday',
-            'start' => '16:30',
+            'start' => '17:30',
             'end' => null,
             'at_church' => false,
             'path' => '/veranstaltungen',
