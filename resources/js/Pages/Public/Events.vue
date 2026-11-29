@@ -118,7 +118,7 @@ const events = [
     {
         name: "Bibelstunde",
         interval: "14-tägig, Mittwochs",
-        time: "16:30 Uhr",
+        time: "17:30 Uhr",
         description: "Gemeinsames Studium der Bibel in entspannter Runde.",
         responsible: "Christian Korbitsch",
         phone: "+436505893093",
