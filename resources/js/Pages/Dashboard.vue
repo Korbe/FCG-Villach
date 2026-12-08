@@ -1,7 +1,7 @@
 <script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
 import ApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
-import {ArchiveBoxIcon, BookOpenIcon, ListBulletIcon, PlusIcon, ArrowUpOnSquareIcon, ChartBarIcon} from "@heroicons/vue/24/outline";
+import {ArchiveBoxIcon, BookOpenIcon, ListBulletIcon, PlusIcon, ArrowUpOnSquareIcon, ChartBarIcon, PhotoIcon, ArrowRightIcon} from "@heroicons/vue/24/outline";
 </script>
 
 <template>
@@ -80,7 +80,7 @@ import {ArchiveBoxIcon, BookOpenIcon, ListBulletIcon, PlusIcon, ArrowUpOnSquareI
                         </div>
 
                         <!--News-->
-                        <div class="bg-gray-200/25 grid grid-cols-1 md:grid-cols-2">
+                        <div class="bg-gray-200/25 dark:bg-gray-700/40 border-t border-gray-200 dark:border-gray-600 grid grid-cols-1 md:grid-cols-2">
                             <Link :href="route('dashboard.news.create')">
                                 <div class="p-6">
                                     <div class="flex items-center">
@@ -129,10 +129,31 @@ import {ArchiveBoxIcon, BookOpenIcon, ListBulletIcon, PlusIcon, ArrowUpOnSquareI
                             </Link>
                         </div>
 
-                        <!--Statistik-->
-                        <div class="bg-gray-200/25 dark:bg-gray-700/40 border-t border-gray-200 dark:border-gray-600">
-                            <Link :href="route('dashboard.statistics')">
+                        <!--Galerie & Statistik-->
+                        <div class="bg-gray-200/25 dark:bg-gray-700/40 border-t border-gray-200 dark:border-gray-600 grid grid-cols-1 md:grid-cols-2">
+                            <Link :href="route('dashboard.gallery.index')">
                                 <div class="p-6">
+                                    <div class="flex items-center">
+                                        <PhotoIcon class="w-8 h-8 text-gray-400"/>
+                                        <div class="ml-4 text-lg text-gray-600 dark:text-gray-300 leading-7 font-semibold">Galerie</div>
+                                    </div>
+
+                                    <div class="ml-12">
+                                        <div class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                                            Bis zu 10 Fotos für die Startseite
+                                        </div>
+                                        <div class="mt-3 flex items-center text-sm font-semibold text-brand-primary-700">
+                                            <div>Fotos verwalten</div>
+                                            <div class="ml-1 text-brand-primary">
+                                                <ArrowRightIcon class="w-4 h-4"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </Link>
+
+                            <Link :href="route('dashboard.statistics')">
+                                <div class="p-6 border-t border-gray-200 dark:border-gray-600 md:border-t-0 md:border-l">
                                     <div class="flex items-center">
                                         <ChartBarIcon class="w-8 h-8 text-gray-400"/>
                                         <div class="ml-4 text-lg text-gray-600 dark:text-gray-300 leading-7 font-semibold">Statistik</div>
@@ -145,7 +166,7 @@ import {ArchiveBoxIcon, BookOpenIcon, ListBulletIcon, PlusIcon, ArrowUpOnSquareI
                                         <div class="mt-3 flex items-center text-sm font-semibold text-brand-primary-700">
                                             <div>Statistik ansehen</div>
                                             <div class="ml-1 text-brand-primary">
-                                                <PlusIcon class="w-4 h-4"/>
+                                                <ArrowRightIcon class="w-4 h-4"/>
                                             </div>
                                         </div>
                                     </div>

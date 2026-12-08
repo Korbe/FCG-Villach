@@ -58,6 +58,9 @@ const logout = () => {
                                 <NavLink :href="route('dashboard.news.index')" :active="route().current('dashboard.news.index')">
                                     Neuigkeiten
                                 </NavLink>
+                                <NavLink :href="route('dashboard.gallery.index')" :active="route().current('dashboard.gallery.index')">
+                                    Galerie
+                                </NavLink>
                                 <NavLink :href="route('dashboard.statistics')" :active="route().current('dashboard.statistics')">
                                     Statistik
                                 </NavLink>
@@ -212,6 +215,9 @@ const logout = () => {
                         </ResponsiveNavLink>
                         <ResponsiveNavLink :href="route('dashboard.news.index')" :active="route().current('dashboard.news.index')">
                             Neuigkeiten
+                        </ResponsiveNavLink>
+                        <ResponsiveNavLink :href="route('dashboard.gallery.index')" :active="route().current('dashboard.gallery.index')">
+                            Galerie
                         </ResponsiveNavLink>
                         <ResponsiveNavLink :href="route('dashboard.statistics')" :active="route().current('dashboard.statistics')">
                             Statistik

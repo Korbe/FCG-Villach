@@ -16,7 +16,7 @@
 
         <team-preview />
 
-        <gallery />
+        <gallery :photos="gallery" />
 
         <testimonials />
 
@@ -41,6 +41,6 @@ import LatestSermon from "@/Partials/Home/LatestSermon.vue";
 import TeamPreview from "@/Partials/Home/TeamPreview.vue";
 import Gallery from "@/Partials/Home/Gallery.vue";
 
-defineProps({ news: Array, latestPost: Object })
+defineProps({ news: Array, latestPost: Object, gallery: Array })
 
 </script>

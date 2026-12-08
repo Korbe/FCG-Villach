@@ -27,6 +27,7 @@ class AdminAccessTest extends TestCase
             'predigt anlegen' => ['/posts/create'],
             'news' => ['/news'],
             'news anlegen' => ['/news/create'],
+            'galerie' => ['/gallery'],
         ];
     }
 

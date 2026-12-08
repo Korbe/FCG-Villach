@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Gallery;
 use App\Models\News;
 use App\Models\Post;
 use App\Models\SermonPlay;
@@ -21,6 +22,7 @@ class HomeController extends Controller
 
         return Inertia::render('Public/Home', [
             'news' => News::with(['media'])->latest()->take(10)->get(),
+            'gallery' => Gallery::first()?->photos() ?? [],
             'latestPost' => $latestPost ? [
                 'id' => $latestPost->id,
                 'title' => $latestPost->title,

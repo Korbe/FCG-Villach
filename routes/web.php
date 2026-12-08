@@ -9,6 +9,7 @@ use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\StatisticsController;
 
 /*
@@ -58,6 +59,12 @@ Route::name('dashboard.')->middleware(['auth:sanctum', 'verified'])->group(funct
     Route::post("posts/{post}/photo", [PostController::class, 'updatePhoto'])->name('posts.photo');
 
     Route::resource("news", NewsController::class)->except("show");
+
+    Route::get('gallery', [GalleryController::class, 'index'])->name('gallery.index');
+    Route::post('gallery/photos', [GalleryController::class, 'store'])->name('gallery.store');
+    Route::put('gallery/order', [GalleryController::class, 'reorder'])->name('gallery.order');
+    Route::patch('gallery/photos/{photo}', [GalleryController::class, 'update'])->whereNumber('photo')->name('gallery.update');
+    Route::delete('gallery/photos/{photo}', [GalleryController::class, 'destroy'])->whereNumber('photo')->name('gallery.destroy');
 });
 
 

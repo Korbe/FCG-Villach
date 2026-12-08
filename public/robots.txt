@@ -2,6 +2,7 @@ User-agent: *
 Disallow: /dashboard
 Disallow: /posts
 Disallow: /news
+Disallow: /gallery
 Disallow: /statistics
 Disallow: /user/
 Disallow: /login
