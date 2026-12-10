@@ -13,29 +13,22 @@
                 </p>
             </div>
 
-            <!-- With one or two photos a carousel would only repeat them, so they are shown side by side. -->
-            <div v-if="photos.length < 3" class="mt-14 mx-auto flex max-w-4xl flex-col items-center justify-center gap-8 sm:flex-row">
-                <button v-for="(photo, index) in photos" :key="photo.id" type="button"
-                    class="group w-full max-w-md aspect-4/3 rounded-2xl overflow-hidden" @click="openLightbox(index)">
-                    <img loading="lazy" :src="photo.thumb" :alt="altText(photo)"
-                        class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
-                </button>
-            </div>
-
-            <Carousel v-else class="mt-14 max-w-7xl mx-auto" :items-to-show="1" :gap="40" :wrap-around="true" snap-align="start"
-                :breakpoints="{ 768: { itemsToShow: 2, gap: 32 }, 1024: { itemsToShow: 3, gap: 40 } }">
-                <Slide v-for="(photo, index) in photos" :key="photo.id">
-                    <button type="button" class="group w-full aspect-4/3 rounded-2xl overflow-hidden" @click="openLightbox(index)">
-                        <img loading="lazy" :src="photo.thumb" :alt="altText(photo)"
-                            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <!-- Masonry: photos keep their own aspect ratio, each one goes into the currently shortest column. -->
+            <div class="mt-14 mx-auto flex items-start justify-center gap-4 sm:gap-6"
+                :class="columns.length === 1 ? 'max-w-xl' : columns.length === 2 ? 'max-w-4xl' : 'max-w-7xl'">
+                <div v-for="(column, columnIndex) in columns" :key="columnIndex" class="flex min-w-0 flex-1 flex-col gap-4 sm:gap-6">
+                    <button v-for="{ photo, index } in column" :key="photo.id" type="button"
+                        class="group relative block w-full overflow-hidden rounded-2xl bg-gray-200 dark:bg-gray-700 shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-primary"
+                        @click="openLightbox(index)">
+                        <img loading="lazy" :src="photo.tile" :alt="altText(photo)" :width="photo.width" :height="photo.height"
+                            class="block w-full h-auto transition-transform duration-500 group-hover:scale-105" />
+                        <span v-if="photo.caption"
+                            class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-4 pb-3 pt-10 text-left text-sm font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                            {{ photo.caption }}
+                        </span>
                     </button>
-                </Slide>
-
-                <template #addons>
-                    <Navigation />
-                    <Pagination />
-                </template>
-            </Carousel>
+                </div>
+            </div>
         </div>
 
         <!-- Lightbox -->
@@ -72,8 +65,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from "vue";
-import { Carousel, Slide, Navigation, Pagination } from "vue3-carousel";
+import { computed, ref, onMounted, onBeforeUnmount } from "vue";
 import { XMarkIcon, ChevronLeftIcon, ChevronRightIcon } from "@heroicons/vue/24/outline";
 
 const props = defineProps({
@@ -81,6 +73,37 @@ const props = defineProps({
 });
 
 const altText = (photo) => photo.caption || "Foto aus der Gemeinde";
+
+// Masonry columns: 1 on phones, 2 on tablets, 3 on larger screens, never more than there are photos.
+const wide = window.matchMedia("(min-width: 1024px)");
+const medium = window.matchMedia("(min-width: 640px)");
+const screenColumns = () => (wide.matches ? 3 : medium.matches ? 2 : 1);
+
+const maxColumns = ref(screenColumns());
+const updateColumns = () => (maxColumns.value = screenColumns());
+
+onMounted(() => {
+    wide.addEventListener("change", updateColumns);
+    medium.addEventListener("change", updateColumns);
+});
+onBeforeUnmount(() => {
+    wide.removeEventListener("change", updateColumns);
+    medium.removeEventListener("change", updateColumns);
+});
+
+const columns = computed(() => {
+    const count = Math.max(1, Math.min(maxColumns.value, props.photos.length));
+    const result = Array.from({ length: count }, () => []);
+    const heights = Array(count).fill(0);
+
+    props.photos.forEach((photo, index) => {
+        const shortest = heights.indexOf(Math.min(...heights));
+        result[shortest].push({ photo, index });
+        heights[shortest] += photo.height / photo.width;
+    });
+
+    return result;
+});
 
 // Lightbox
 const lightboxIndex = ref(null);

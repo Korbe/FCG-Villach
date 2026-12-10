@@ -140,7 +140,7 @@ import {ArchiveBoxIcon, BookOpenIcon, ListBulletIcon, PlusIcon, ArrowUpOnSquareI
 
                                     <div class="ml-12">
                                         <div class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                                            Bis zu 10 Fotos für die Startseite
+                                            Bis zu 20 Fotos für die Startseite
                                         </div>
                                         <div class="mt-3 flex items-center text-sm font-semibold text-brand-primary-700">
                                             <div>Fotos verwalten</div>

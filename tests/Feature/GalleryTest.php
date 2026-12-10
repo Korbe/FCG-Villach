@@ -59,7 +59,7 @@ class GalleryTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Gallery/Index')
-                ->where('max', 10)
+                ->where('max', 20)
                 ->where('photos', [])
             );
     }
@@ -75,7 +75,7 @@ class GalleryTest extends TestCase
         $this->assertDatabaseCount('galleries', 1);
     }
 
-    public function test_an_upload_creates_both_conversions_immediately(): void
+    public function test_an_upload_creates_all_conversions_immediately(): void
     {
         $this->login();
 
@@ -84,6 +84,11 @@ class GalleryTest extends TestCase
         $media = Gallery::current()->getFirstMedia('photos');
         $this->assertTrue($media->hasGeneratedConversion('large'));
         $this->assertTrue($media->hasGeneratedConversion('thumb'));
+        $this->assertTrue($media->hasGeneratedConversion('tile'));
+        // The masonry version is not cropped: 3:2 stays 3:2.
+        [$tileWidth, $tileHeight] = getimagesize($media->getPath('tile'));
+        $this->assertSame(800, $tileWidth);
+        $this->assertEqualsWithDelta(533, $tileHeight, 1);
 
         [$width, $height] = getimagesize($media->getPath('large'));
         $this->assertSame(1600, $width);
@@ -100,30 +105,30 @@ class GalleryTest extends TestCase
         $this->assertStringNotContainsStringIgnoringCase('mustermann', Gallery::current()->getFirstMedia('photos')->file_name);
     }
 
-    public function test_at_most_ten_photos_can_be_uploaded(): void
+    public function test_at_most_twenty_photos_can_be_uploaded(): void
     {
         $this->login();
 
-        foreach (range(1, 10) as $i) {
+        foreach (range(1, 20) as $i) {
             $this->upload(UploadedFile::fake()->image("$i.jpg", 100, 80))->assertSessionHasNoErrors();
         }
 
         $this->upload()->assertSessionHasErrors('photo');
 
-        $this->assertCount(10, $this->photoIds());
+        $this->assertCount(20, $this->photoIds());
     }
 
     public function test_after_deleting_a_photo_a_new_one_fits_again(): void
     {
         $this->login();
-        foreach (range(1, 10) as $i) {
+        foreach (range(1, 20) as $i) {
             $this->upload(UploadedFile::fake()->image("$i.jpg", 100, 80));
         }
 
         $this->delete(route('dashboard.gallery.destroy', $this->photoIds()[0]));
         $this->upload()->assertSessionHasNoErrors();
 
-        $this->assertCount(10, $this->photoIds());
+        $this->assertCount(20, $this->photoIds());
     }
 
     #[DataProvider('invalidFiles')]
@@ -249,6 +254,32 @@ class GalleryTest extends TestCase
         $this->assertDatabaseCount('galleries', 0);
     }
 
+    public function test_portrait_photos_stay_portrait_in_the_masonry_version(): void
+    {
+        $this->login();
+        $this->upload(UploadedFile::fake()->image('hochkant.jpg', 900, 1600));
+
+        [$width, $height] = getimagesize(Gallery::current()->getFirstMedia('photos')->getPath('tile'));
+
+        $this->assertSame(1200, $height);
+        $this->assertEqualsWithDelta(675, $width, 1);
+
+        $photo = Gallery::current()->fresh()->photos()[0];
+        $this->assertSame([$width, $height], [$photo['width'], $photo['height']]);
+    }
+
+    public function test_photos_without_a_masonry_version_fall_back_to_the_large_one(): void
+    {
+        $this->login();
+        $this->upload();
+        $media = Gallery::current()->getFirstMedia('photos');
+        $media->markAsConversionNotGenerated('tile');
+
+        $photo = Gallery::current()->fresh()->photos()[0];
+
+        $this->assertSame($photo['large'], $photo['tile']);
+    }
+
     public function test_the_start_page_gets_the_conversion_urls_and_captions(): void
     {
         $this->login();
@@ -261,6 +292,7 @@ class GalleryTest extends TestCase
                 ->where('gallery.0.caption', 'Lobpreis')
                 ->where('gallery.0.thumb', fn ($url) => str_contains($url, 'conversions') && str_contains($url, 'thumb'))
                 ->where('gallery.0.large', fn ($url) => str_contains($url, 'conversions') && str_contains($url, 'large'))
+                ->where('gallery.0.tile', fn ($url) => str_contains($url, 'conversions') && str_contains($url, 'tile'))
             );
     }
 }
