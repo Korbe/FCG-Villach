@@ -124,10 +124,13 @@
 
                     <p class="leading-relaxed">
                         Google Analytics und die Einbindung von Google Maps werden erst geladen, nachdem Sie im
-                        Cookie-Banner zugestimmt haben. Ohne Zustimmung findet keine Datenübertragung an Google
-                        statt. Ihre Entscheidung können Sie jederzeit widerrufen oder ändern, indem Sie im Footer
-                        der Website auf „Cookie-Einstellungen“ klicken. Der Widerruf berührt nicht die
-                        Rechtmäßigkeit der bis dahin erfolgten Verarbeitung (Art. 7 Abs. 3 DSGVO).
+                        Cookie-Banner zugestimmt haben. Beide Dienste können Sie getrennt voneinander erlauben
+                        oder ablehnen, es ist nichts vorausgewählt. Ohne Zustimmung findet keine
+                        Datenübertragung an Google statt. Ihre Auswahl können Sie jederzeit widerrufen oder ändern,
+                        indem Sie im Footer der Website auf „Cookie-Einstellungen“ klicken. Beim Widerruf der
+                        Statistik wird Google Analytics deaktiviert und die zugehörigen Cookies werden gelöscht.
+                        Der Widerruf berührt nicht die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung
+                        (Art. 7 Abs. 3 DSGVO).
                     </p>
                 </div>
 

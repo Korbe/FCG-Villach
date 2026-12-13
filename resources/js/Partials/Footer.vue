@@ -45,7 +45,7 @@
                                     </Link>
                                 </li>
                                 <li>
-                                    <button type="button" @click="resetCookieConsent"
+                                    <button type="button" @click="openCookieSettings"
                                         class="text-base text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">
                                         Cookie-Einstellungen
                                     </button>
@@ -92,7 +92,7 @@ import { HeartIcon } from "@heroicons/vue/24/outline";
 import Credit from "./Credit.vue";
 import { useCookieConsent } from "@/Composables/useCookieConsent";
 
-const { reset: resetCookieConsent } = useCookieConsent();
+const { openSettings: openCookieSettings } = useCookieConsent();
 
 const navigation = {
     site: [

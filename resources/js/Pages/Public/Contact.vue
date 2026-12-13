@@ -50,7 +50,7 @@
                             <div
                                 class="flex-1 w-full h-full relative map-responsive pb-[120%] sm:pb-[50%] md:pb-[50%] lg:pb-[30%] xl:pb-[30%] 2xl:pb-[30%]">
 
-                                <iframe v-if="consent === 'accepted'" allowfullscreen height="100%"
+                                <iframe v-if="mapsAllowed" allowfullscreen height="100%"
                                     loading="lazy"
                                     src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2740.0343905297646!2d13.8433933!3d46.6260827!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x477081c082b8e4f7%3A0xce20ee88b28b7a1!2sFreie%20Christengemeinde%20%2F%20Pfingstgemeinde!5e0!3m2!1sde!2sat!4v1658674190571!5m2!1sde!2sat"
                                     style="border: 0" width="100%"></iframe>
@@ -63,7 +63,7 @@
                                         Dabei werden Daten an Google übertragen. Weitere Infos in unserer
                                         <Link :href="route('public.privacy')" class="text-brand-primary hover:underline">Datenschutzerklärung</Link>.
                                     </p>
-                                    <button @click="accept" type="button"
+                                    <button @click="allowMaps" type="button"
                                         class="inline-flex items-center px-5 py-2.5 border border-transparent text-sm font-medium rounded-md shadow-xs text-white bg-brand-primary hover:bg-brand-primary-400">
                                         Zustimmen &amp; Karte laden
                                     </button>
@@ -94,7 +94,7 @@ import Navbar from "@/Partials/Navbar.vue";
 import PublicLayout from "@/Layouts/PublicLayout.vue";
 import { useCookieConsent } from "@/Composables/useCookieConsent";
 
-const { consent, accept } = useCookieConsent();
+const { mapsAllowed, allowMaps } = useCookieConsent();
 
 const contactDetails = [
     {
